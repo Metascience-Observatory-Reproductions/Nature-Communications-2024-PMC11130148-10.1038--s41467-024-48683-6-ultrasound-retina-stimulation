@@ -1,0 +1,11 @@
+Fig 1f                     96 numeric cells; in a matching window: randn   95, rand    0
+Fig. 3c                    64 numeric cells; in a matching window: randn    0, rand   64
+Fig. 4g                   560 numeric cells; in a matching window: randn  417, rand    0
+Fig. 5b Day 1             889 numeric cells; in a matching window: randn    0, rand    0
+Fig. 5b Day 7            1120 numeric cells; in a matching window: randn    0, rand    0
+Fig. 5b Day 8            1112 numeric cells; in a matching window: randn    0, rand    0
+Fig. 5d                   128 numeric cells; in a matching window: randn    0, rand    0
+Fig. 5e                    96 numeric cells; in a matching window: randn   40, rand    0
+Extended Data Fig. 4d      72 numeric cells; in a matching window: randn   55, rand    0
+Extended Data Fig. 4f      54 numeric cells; in a matching window: randn   54, rand    0
+Supplementary Fig. 11e     16 numeric cells; in a matching window: randn    0, rand    0
