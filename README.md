@@ -34,13 +34,59 @@ The Methods say "Three blind rats and three healthy rats were used in the initia
 ## Finding
 
 ```matlab
-rng(0); z = randn(4000,1);                 % positions below are 0-based: draw p is z(p+1)
-gcl_unexposed = 15.1 + 1.2*z(228:236);     % Ext. Data Fig. 4f GCL, draws 227-235
-us_healthy    = 55.2 + 15.3*z(324:347);    % Fig 1f 'US healthy rat', draws 323-346
-v = abs(3.1 + 2.9*z(1770:1817));           % Fig. 4g '15 Hz' cells 1-48, draws 1769-1816
-v(v < 2) = v(v < 2) + 1.5;
-rng(0); u = rand(320,1);                   % Fig. 3c: Channel k = column k, 8 draws each
-ch1 = 0.1975 + 0.105*u(257:264);           % draws 256-263; Channel 2 follows at 264-271, ...
+% Lu et al. 2024 Source Data from MATLAB's default streams. Each matrix has the layout of its csv:
+% X(r, c) is csv line r-1, column c-1 (0-based), the cell in Excel row r, column c (fig3c(2,2) is B2).
+rng(0);         z = randn(4000, 1);    % randn stream after rng(0): draw p (0-based) is z(p+1)
+rng('default'); u = rand(400, 1);      % rand stream, MT19937 seed 5489: draw p (0-based) is u(p+1)
+rule = @(v) abs(v) + 1.5*(abs(v) < 2); % Fig. 4g rule: absolute value, then +1.5 when below 2
+ed4d  = nan(5, 18);  ed4f  = nan(4, 19);  fig1f = nan(25, 4);   % Extended Data Fig. 4d, 4f; Fig 1f
+fig3c = nan(9, 9);   fig4g = nan(7, 81);  fig5e = nan(3, 33);   % Fig. 3c, Fig. 4g, Fig. 5e
+ed4d(2, 11:18) = 30.9 + 2.55*z(177:184); % Ext. Data Fig. 4d a-wave After, K2:R2; draws 176-183
+ed4d(3, 2:9) = 21.4 + 1.5*z(105:112); % Ext. Data Fig. 4d b-wave Before, B3:I3; draws 104-111
+ed4d(3, 12:18) = 22.62 + 3.0*z(122:128); % Ext. Data Fig. 4d b-wave After, L3:R3; draws 121-127
+ed4d(4, 2:9) = 32.39 + 2.1*z(129:136); % Ext. Data Fig. 4d a-wave Before, B4:I4; draws 128-135
+ed4d(4, 11:18) = 33.17 + 1.55*z(161:168); % Ext. Data Fig. 4d a-wave After, K4:R4; draws 160-167
+ed4d(5, 2:9) = 21.82 + 2.0*z(137:144); % Ext. Data Fig. 4d b-wave Before, B5:I5; draws 136-143
+ed4d(5, 11:18) = 22.12 + 2.05*z(169:176); % Ext. Data Fig. 4d b-wave After, K5:R5; draws 168-175
+ed4f(2, 2:10) = 15.1 + 1.2*z(228:236); % Ext. Data Fig. 4f GCL Unexposed, B2:J2; draws 227-235
+ed4f(2, 11:19) = 15.6 + 1.2*z(255:263); % Ext. Data Fig. 4f GCL Exposed, K2:S2; draws 254-262
+ed4f(3, 2:10) = 27.4 + 3.1*z(237:245); % Ext. Data Fig. 4f INL Unexposed, B3:J3; draws 236-244
+ed4f(3, 11:19) = 27.9 + 3.1*z(264:272); % Ext. Data Fig. 4f INL Exposed, K3:S3; draws 263-271
+ed4f(4, 2:10) = 52.7 + 6.9*z(246:254); % Ext. Data Fig. 4f ONL Unexposed, B4:J4; draws 245-253
+ed4f(4, 11:19) = 53.7 + 6.9*z(273:281); % Ext. Data Fig. 4f ONL Exposed, K4:S4; draws 272-280
+fig1f(3:25, 1) = 54.7 + 15.3*z(301:323); % Fig 1f light healthy rat, A3:A25; draws 300-322
+fig1f(2:25, 2) = 55.2 + 15.3*z(324:347); % Fig 1f US healthy rat, B2:B25; draws 323-346
+fig1f(2:25, 3) = 7.0 + 1.3*z(396:419); % Fig 1f light blind rat, C2:C25; draws 395-418
+fig1f(2:25, 4) = 46.2 + 15.3*z(372:395); % Fig 1f US blind rat, D2:D25; draws 371-394
+fig3c(2:9, 2) = 0.1975 + 0.105*u(257:264); % Fig. 3c Channel 1, B2:B9; draws 256-263
+fig3c(2:9, 3) = 2.5294947236220326 + 5.441010552755937*u(265:272); % Fig. 3c Channel 2, C2:C9; draws 264-271
+fig3c(2:9, 4) = 11.877618497830541 + 12.744763004338886*u(273:280); % Fig. 3c Channel 3, D2:D9; draws 272-279
+fig3c(2:9, 5) = 0.215 + 0.07*u(281:288); % Fig. 3c Channel 4, E2:E9; draws 280-287
+fig3c(2:9, 6) = 0.68 + 0.14*u(289:296); % Fig. 3c Channel 5, F2:F9; draws 288-295
+fig3c(2:9, 7) = 16.717366879724715 + 16.56526624055053*u(297:304); % Fig. 3c Channel 6, G2:G9; draws 296-303
+fig3c(2:9, 8) = 2.3178070668353348 + 5.364385866329331*u(305:312); % Fig. 3c Channel 7, H2:H9; draws 304-311
+fig3c(2:9, 9) = 0.18875 + 0.1225*u(313:320); % Fig. 3c Channel 8, I2:I9; draws 312-319
+fig4g(1, 2:81) = rule(44.3 + 2.7*z(138:217)); % Fig. 4g 1 Hz, B1:CC1; draws 137-216
+fig4g(2, 2:33) = rule(32.3 + 4.1*z(218:249)); % Fig. 4g 3 Hz, B2:AG2; draws 217-248
+fig4g(2, 34:81) = rule(39.3 + 3.9*z(250:297)); % Fig. 4g 3 Hz, AH2:CC2; draws 249-296
+fig4g(3, 2:33) = rule(21.3 + 5.2*z(298:329)); % Fig. 4g 5 Hz, B3:AG3; draws 297-328
+fig4g(3, 34:81) = rule(40.1 + 3.9*z(330:377)); % Fig. 4g 5 Hz, AH3:CC3; draws 329-376
+fig4g(4, 2:33) = rule(3.4 + 5.2*z(1610:1641)); % Fig. 4g 10 Hz, B4:AG4; draws 1609-1640
+fig4g(4, 34:49) = rule(25.1 + 2.2*z(1642:1657)); % Fig. 4g 10 Hz, AH4:AW4; draws 1641-1656
+fig4g(4, 50:81) = rule(37.1 + 3.9*z(1658:1689)); % Fig. 4g 10 Hz, AX4:CC4; draws 1657-1688
+fig4g(5, 2:49) = rule(3.4 + 5.2*z(1690:1737)); % Fig. 4g 13 Hz, B5:AW5; draws 1689-1736
+fig4g(5, 50:65) = rule(21.1 + 2.8*z(1738:1753)); % Fig. 4g 13 Hz, AX5:BM5; draws 1737-1752
+fig4g(5, 66:81) = rule(34.1 + 5.9*z(1754:1769)); % Fig. 4g 13 Hz, BN5:CC5; draws 1753-1768
+fig4g(6, 2:49) = rule(3.1 + 2.9*z(1770:1817)); % Fig. 4g 15 Hz, B6:AW6; draws 1769-1816
+fig4g(6, 50:65) = rule(12.1 + 4.2*z(1818:1833)); % Fig. 4g 15 Hz, AX6:BM6; draws 1817-1832
+fig4g(6, 66:81) = rule(19.9 + 2.9*z(1834:1849)); % Fig. 4g 15 Hz, BN6:CC6; draws 1833-1848
+fig4g(7, 2:49) = rule(3.4 + 2.2*z(1930:1977)); % Fig. 4g 18 Hz, B7:AW7; draws 1929-1976
+fig4g(7, 50:81) = rule(2.7 + 5.2*z(1978:2009)); % Fig. 4g 18 Hz, AX7:CC7; draws 1977-2008
+fig5e(2, 10:33) = 0.57 + 0.2*z(3285:3308); % Fig. 5e Baseline, J2:AG2; draws 3284-3307
+fig5e(3, 2:17) = 0.57 + 0.2*z(3309:3324); % Fig. 5e Anticipatory lick, B3:Q3; draws 3308-3323
+ed4d(3, 11) = 22.62 + 3.0*z(121) - 10; % Ext. Data Fig. 4d b-wave After, K3:K3: draw 120 -10
+fig1f(2, 1) = 54.7 + 15.3*z(300) + 10; % Fig 1f light healthy rat, A2:A2: draw 299 +10
+format long; disp(fig3c(2:9, 2:9))   % Fig. 3c: repeats 1-8 (rows) by Channels 1-8 (columns)
 ```
 
 - **Ranges.** Each randn block is a mean plus an SD times a draw, for example 44.3 ± 2.7 (Fig. 4g, 1 Hz) or 0.57 ± 0.2 (Fig. 5e). Fig. 4g rows are cut into blocks of 16 to 80 cells with different constants. `blocks.csv` lists all 43 blocks.
