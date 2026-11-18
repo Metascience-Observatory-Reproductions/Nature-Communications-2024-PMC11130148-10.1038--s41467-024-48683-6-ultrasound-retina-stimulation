@@ -12,6 +12,10 @@
 
 Lu G., Gong C., Sun Y., Qian X., Nair D. S. R., Li R., Zeng Y., Ji J., Zhang J., Kang H., Jiang L., Chen J., Chang C.-F., Thomas B. B., Humayun M. S., Zhou Q. "Noninvasive imaging-guided ultrasonic neurostimulation with arbitrary 2D patterns and its application for high-quality vision restoration." *Nature Communications* 2024; 15: 4481. [doi:10.1038/s41467-024-48683-6](https://doi.org/10.1038/s41467-024-48683-6) · [Europe PMC](https://europepmc.org/article/PMC/PMC11130148)
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The Source Data workbook (`41467_2024_48683_MOESM4_ESM.xlsx`) has one sheet per figure panel. The paper says: "All data generated in this study are provided in the Supplementary Information/Source Data file." The workbook's labels ("Extended Data Fig.") match no figure in the article text. Six sheets are transcribed here (`*.csv`, every row):
@@ -218,7 +222,3 @@ cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
 **Funding stated** (Acknowledgements). "This work was supported by the National Institutes of Health (NIH) under grant R01EY032229, R01EY028662, R01EY030126 (Q.Z.). Unrestricted Grant to the Department of Ophthalmology from Research to Prevent Blindness, New York, NY (M.S.H). Research reported in this publication was also supported by the National Eye Institute of the National Institutes of Health under Award Number P30EY029220 (M.S.H). The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health. G. Lu disclosed the support for publication of this work from the Alfred E. Mann Innovation in Engineering Doctoral Fellowship. Parts of Figs. 2–5 and Supplementary Fig. 4 were created with BioRender.com."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
